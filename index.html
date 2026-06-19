@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tawuniya Smart Assistant Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="site-frame" aria-label="Tawuniya web page preview">
+        <header class="site-header">
+          <div class="brand-lockup" aria-label="Tawuniya">
+            <span class="brand-mark">t</span>
+            <span class="brand-name">tawuniya</span>
+          </div>
+          <nav class="site-nav" aria-label="Main navigation">
+            <span>Individuals</span>
+            <span>Health</span>
+            <span>Support</span>
+          </nav>
+          <button class="outline-btn" type="button">Get quote</button>
+        </header>
+
+        <section class="content-band">
+          <div class="content-copy">
+            <p class="eyebrow">Family Health Insurance</p>
+            <h1>Choose coverage with more confidence.</h1>
+            <p>
+              Compare plans, benefits, and network access without searching across pages.
+            </p>
+          </div>
+          <div class="quote-strip" aria-label="Plan preview">
+            <div>
+              <span>Annual cover</span>
+              <strong>SAR 500,000</strong>
+            </div>
+            <div>
+              <span>Plans loaded</span>
+              <strong id="plansLoaded">-</strong>
+            </div>
+            <div>
+              <span>Active profile</span>
+              <strong id="profileSignal">New visitor</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="product-grid" aria-label="Product actions">
+          <article>
+            <span class="mini-icon blue"></span>
+            <h2>Health products</h2>
+            <p>Family and SME medical coverage.</p>
+          </article>
+          <article>
+            <span class="mini-icon green"></span>
+            <h2>Network coverage</h2>
+            <p>Hospitals, clinics, and service providers.</p>
+          </article>
+          <article>
+            <span class="mini-icon gold"></span>
+            <h2>Support services</h2>
+            <p>Claims, reimbursement, and assistance.</p>
+          </article>
+        </section>
+      </section>
+
+      <section class="assistant-shell" id="assistantShell" aria-label="Smart assistant">
+        <div class="assistant-header">
+          <div>
+            <span class="status-dot"></span>
+            <span class="assistant-kicker">Smart Assistant</span>
+            <h2>Suhail</h2>
+          </div>
+          <div class="header-actions">
+            <button class="expand-tools-btn" id="compactToggle" type="button" aria-label="Toggle dashboard">
+              Tools
+            </button>
+            <button class="icon-btn" id="resetDemo" type="button" aria-label="Reset conversation">
+              <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="assistant-body">
+          <section class="chat-panel" aria-label="Chat conversation">
+            <div class="entry-panel" id="entryPanel">
+              <p class="welcome-copy">Welcome to Tawuniya. We are happy to help you.</p>
+              <div class="entry-actions" aria-label="Assistant entry options">
+                <button class="entry-option disabled" type="button" disabled>Tawuniya Customer</button>
+                <button class="entry-option disabled" type="button" disabled>Hidden Defects</button>
+                <button class="entry-option disabled" type="button" disabled>Third Party</button>
+                <button class="entry-option active" id="findPlanBtn" type="button">Find Your Plan</button>
+              </div>
+            </div>
+
+            <div class="messages" id="messages" aria-live="polite"></div>
+
+            <div class="compact-tool-panel" id="compactToolPanel" hidden>
+              <div class="compact-tool-header">
+                <div>
+                  <p class="eyebrow">Active tool</p>
+                  <h3 id="compactToolTitle">Package comparison</h3>
+                </div>
+                <button id="expandToolsBtn" type="button">View expanded tools</button>
+              </div>
+              <div class="compact-tool-grid" id="compactToolGrid"></div>
+            </div>
+
+            <div class="suggestion-row" id="suggestionRow" aria-label="Suggested messages"></div>
+
+            <form class="composer" id="composer">
+              <input
+                id="chatInput"
+                type="text"
+                autocomplete="off"
+                placeholder="Ask about plans, benefits, or providers"
+                aria-label="Message"
+              />
+              <button type="submit">Send</button>
+            </form>
+          </section>
+
+          <section class="dashboard-panel" id="dashboardPanel" aria-label="Comparison dashboard">
+            <div class="dashboard-topline">
+              <div>
+                <p class="eyebrow">Tool workspace</p>
+                <h2 id="dashboardTitle">Plan finder</h2>
+              </div>
+              <span class="source-pill" id="sourcePill">Local package data</span>
+            </div>
+
+            <div class="tool-tabs" role="tablist" aria-label="Comparison tools">
+              <button class="tool-tab active" data-view="package" type="button">Packages</button>
+              <button class="tool-tab" data-view="benefit" type="button">Benefits</button>
+              <button class="tool-tab" data-view="network" type="button">Network</button>
+            </div>
+
+            <div class="workspace-grid">
+              <aside class="profile-editor" aria-label="Editable profile">
+                <div class="section-heading">
+                  <h3>Customer profile</h3>
+                  <span id="profileConfidence">Draft</span>
+                </div>
+                <label>
+                  City
+                  <select id="profileCity">
+                    <option>Riyadh</option>
+                    <option>Jeddah</option>
+                    <option>Dammam</option>
+                    <option>Khobar</option>
+                    <option>Makkah</option>
+                  </select>
+                </label>
+                <label>
+                  Family members
+                  <input id="profileMembers" type="number" min="1" max="12" value="4" />
+                </label>
+                <label>
+                  Children
+                  <input id="profileChildren" type="number" min="0" max="8" value="2" />
+                </label>
+                <label>
+                  Budget
+                  <select id="profileBudget">
+                    <option>Low</option>
+                    <option selected>Mid</option>
+                    <option>High</option>
+                  </select>
+                </label>
+                <label>
+                  Priority
+                  <select id="profilePriority">
+                    <option>Balanced coverage</option>
+                    <option>Maternity</option>
+                    <option>Dental and optical</option>
+                    <option>Premium network</option>
+                  </select>
+                </label>
+              </aside>
+
+              <div class="tool-workspace">
+                <div class="tool-call" id="toolCall" hidden>
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span id="toolCallText">Calling tool</span>
+                </div>
+
+                <section class="view-panel active" id="packageView" aria-label="Package comparison">
+                  <div class="controls-row">
+                    <label>
+                      Compare
+                      <select id="packagePreset">
+                        <option value="recommended">Recommended for profile</option>
+                        <option value="all">All package variants</option>
+                        <option value="premium">Gold and Diamond</option>
+                      </select>
+                    </label>
+                    <label>
+                      Highlight
+                      <select id="highlightMetric">
+                        <option value="balanced">Balanced match</option>
+                        <option value="network">Network strength</option>
+                        <option value="copay">Lower co-pay</option>
+                        <option value="optical">Optical limit</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="recommendation-strip" id="recommendationStrip"></div>
+                  <div class="comparison-grid package-grid" id="packageCards"></div>
+                </section>
+
+                <section class="view-panel" id="benefitView" aria-label="Benefit comparison">
+                  <div class="controls-row">
+                    <label>
+                      Package set
+                      <select id="benefitPackageSet">
+                        <option value="recommended">Recommended packages</option>
+                        <option value="premium">Premium packages</option>
+                        <option value="all">All variants</option>
+                      </select>
+                    </label>
+                    <label>
+                      Add benefit
+                      <select id="benefitPicker"></select>
+                    </label>
+                  </div>
+                  <div class="chip-row" id="benefitChips" aria-label="Selected benefits"></div>
+                  <div class="benefit-matrix" id="benefitMatrix"></div>
+                </section>
+
+                <section class="view-panel" id="networkView" aria-label="Network comparison">
+                  <div class="controls-row">
+                    <label>
+                      City
+                      <select id="networkCity">
+                        <option>Riyadh</option>
+                        <option>Jeddah</option>
+                        <option>Dammam</option>
+                        <option>Khobar</option>
+                        <option>Makkah</option>
+                        <option>All cities</option>
+                      </select>
+                    </label>
+                    <label>
+                      Provider type
+                      <select id="providerType">
+                        <option>All types</option>
+                        <option>Hospital</option>
+                        <option>Clinic</option>
+                        <option>Workshop</option>
+                      </select>
+                    </label>
+                    <label>
+                      Network
+                      <select id="networkTier">
+                        <option>All networks</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="network-summary" id="networkSummary"></div>
+                  <div class="provider-list" id="providerList"></div>
+                  <p class="data-note">
+                    Provider examples are local demo seeds informed by public Tawuniya network/support pages. Medical provider rows marked as samples are placeholders until the official provider directory is connected.
+                  </p>
+                </section>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
